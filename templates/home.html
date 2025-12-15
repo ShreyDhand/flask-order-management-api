@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+
+{% block pagetitle %}Home{% endblock %}
+
+{% block content %}
+<div class="text-center">
+    <h1 class="mb-4">Store Dashboard</h1>
+
+    <div class="list-group">
+        <a class="list-group-item list-group-item-action" href="{{ url_for('products') }}">Products</a>
+        <a class="list-group-item list-group-item-action" href="{{ url_for('categories') }}">Categories</a>
+        <a class="list-group-item list-group-item-action" href="{{ url_for('customers') }}">Customers</a>
+        <a class="list-group-item list-group-item-action" href="{{ url_for('orders') }}">Orders</a>
+    </div>
+</div>
+{% endblock %}

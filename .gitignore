@@ -1,0 +1,19 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+
+
+venv/
+.env/
+
+
+instance/
+*.db
+
+
+*.csv
+
+
+.DS_Store
+Thumbs.db

@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block pagetitle %}Category {{ category.name }}{% endblock %}
+
+{% block content %}
+<h1>{{ category.name }}</h1>
+
+<div class="card">
+    <div class="card-body">
+        <ul class="list-group">
+            {% for product in products %}
+            <li class="list-group-item d-flex justify-content-between">
+                <span>
+                    <a href="{{ url_for('product_detail', id=product.id) }}">
+                        {{ product.name }}
+                    </a>
+                </span>
+                <span class="badge bg-secondary">
+                    ${{ product.price }} | Stock: {{ product.inventory }}
+                </span>
+            </li>
+            {% endfor %}
+        </ul>
+    </div>
+</div>
+{% endblock %}

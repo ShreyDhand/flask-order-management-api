@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block pagetitle %}Customers{% endblock %}
+
+{% block content %}
+<h1>Customers</h1>
+
+<div class="card">
+    <div class="card-body">
+        <ul class="list-group">
+            {% for customer in customers %}
+            <li class="list-group-item">
+                <a href="{{ url_for('customer_detail', id=customer.id) }}">
+                    {{ customer.name }}
+                </a>
+            </li>
+            {% endfor %}
+        </ul>
+    </div>
+</div>
+{% endblock %}

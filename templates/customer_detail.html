@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% block pagetitle %}Customer {{ customer.name }}{% endblock %}
+
+{% block content %}
+<h1>{{ customer.name }}</h1>
+
+<div class="row">
+    <div class="col-md-6">
+        <div class="card mb-3">
+            <div class="card-header">Pending Orders</div>
+            <ul class="list-group list-group-flush">
+                {% for order in customer.pending() %}
+                <li class="list-group-item">
+                    Order #{{ order.id }} – {{ order.created.strftime('%Y-%m-%d') }}
+                </li>
+                {% else %}
+                <li class="list-group-item text-muted">None</li>
+                {% endfor %}
+            </ul>
+        </div>
+    </div>
+
+    <div class="col-md-6">
+        <div class="card mb-3">
+            <div class="card-header">Completed Orders</div>
+            <ul class="list-group list-group-flush">
+                {% for order in customer.completed() %}
+                <li class="list-group-item">
+                    Order #{{ order.id }} – ${{ order.amount }}
+                </li>
+                {% else %}
+                <li class="list-group-item text-muted">None</li>
+                {% endfor %}
+            </ul>
+        </div>
+    </div>
+</div>
+{% endblock %}

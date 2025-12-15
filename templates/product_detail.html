@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block pagetitle %}Product {{ product.name }}{% endblock %}
+
+{% block content %}
+<div class="card">
+    <div class="card-body">
+        <h1>{{ product.name }}</h1>
+        <p><strong>Price:</strong> ${{ product.price }}</p>
+        <p><strong>Inventory:</strong> {{ product.inventory }}</p>
+        <a href="{{ url_for('products') }}" class="btn btn-secondary">Back</a>
+    </div>
+</div>
+{% endblock %}

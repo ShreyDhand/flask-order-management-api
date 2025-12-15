@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+
+{% block pagetitle %}Error{% endblock %}
+
+{% block content %}
+<div class="alert alert-danger">
+    <h4>Error</h4>
+    <p>{{ message }}</p>
+    <a href="{{ url_for('orders') }}" class="btn btn-dark mt-2">Back</a>
+</div>
+{% endblock %}

@@ -1,0 +1,10 @@
+table {
+    min-width: 80vw;
+    table-layout: auto;
+}
+
+tr, td {
+    border: 1px solid black;
+
+}
+
